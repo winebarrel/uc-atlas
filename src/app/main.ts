@@ -10,6 +10,7 @@ import {
   cur,
   fac,
   pos,
+  when,
   type Event,
   type Place,
   type Point,
@@ -339,7 +340,7 @@ function side() {
         ? `<p style="color:${F[fac(o, t)][1]}">${F[fac(o, t)][0]}${par ? `　<span class="dim">${esc(cur(par, t)[1])}</span>` : ''}${s[4] ? '　<span class="dim">推定を含む</span>' : ''}</p><p>${esc(s[3])}</p>`
         : `<p class="dim">U.C.${pad((t / 12) | 0)}年${(t % 12) + 1}月の地図には表示されません。</p>`) +
       (o.s.length > 1
-        ? `<ul id="hist">${o.s.map((q) => `<li class="${on && q == s ? 'on' : ''}"><b>${pad((q[0] / 12) | 0)}.${(q[0] % 12) + 1}</b><span>${esc(q[1])}、${F[q[2] || 'fed'][0]}</span></li>`).join('')}</ul>`
+        ? `<ul id="hist">${o.s.map((q) => `<li class="${on && q == s ? 'on' : ''}"><b>${when(q[0])}</b><span>${esc(q[1])}、${F[q[2] || 'fed'][0]}</span></li>`).join('')}</ul>`
         : '');
   }
   $('sel').innerHTML = H;
@@ -349,7 +350,7 @@ function side() {
   $('ev').innerHTML = E.slice(a, a + 5)
     .map(
       (e, j) =>
-        `<button data-e="${a + j}" class="${e.t == t ? 'now' : ''}"><b>${pad(e.y)}.${e.m}</b><span>${e.n}</span></button>`,
+        `<button data-e="${a + j}" class="${e.t == t ? 'now' : ''}"><b>${when(e.t)}</b><span>${e.n}</span></button>`,
     )
     .join('');
   $('list').innerHTML = O.filter((o) => alive(o, t))
