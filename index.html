@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>宇宙世紀の宇宙地図</title>
+    <meta
+      name="description"
+      content="ガンダムの宇宙世紀（U.C.0058〜0153）で、サイドや要塞がどこにあったかを年月ごとに見る、ファンによる非公式の地図。"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="/src/app/style.css" />
+  </head>
+  <body>
+    <div id="map">
+      <canvas
+        id="cv"
+        tabindex="0"
+        role="application"
+        aria-label="宇宙地図。矢印キーで移動、プラスとマイナスで拡大縮小"
+      ></canvas>
+      <h1>
+        宇宙世紀の宇宙地図<small>ファンによる非公式の地図</small
+        ><small>ドラッグで移動、ホイールで拡大、右ドラッグで回転</small>
+      </h1>
+      <div id="tools">
+        <button id="zi" aria-label="拡大">＋</button><button id="zo" aria-label="縮小">−</button
+        ><button id="home">全体</button><button id="rot" aria-pressed="false">回転モード</button
+        ><button id="top" aria-pressed="false">真上から</button
+        ><span id="jump" class="wide" style="display: contents"></span>
+      </div>
+    </div>
+    <section id="time" aria-label="年月の変更">
+      <div id="head">
+        <div id="now" aria-live="polite"></div>
+        <div id="btns">
+          <button id="prev">前の出来事</button><button id="play">再生</button
+          ><button id="next">次の出来事</button>
+        </div>
+      </div>
+      <div>
+        <label class="r" for="yr">年<input type="range" id="yr" min="58" max="153" /></label>
+        <div id="ticks" aria-hidden="true"></div>
+        <label class="r" for="mo">月<input type="range" id="mo" min="1" max="12" /></label>
+      </div>
+    </section>
+    <aside>
+      <div id="sel"></div>
+      <h3>この前後の出来事</h3>
+      <div id="ev"></div>
+      <h3>この時点の拠点</h3>
+      <div id="list"></div>
+      <h3>地図の見方</h3>
+      <p>
+        月の公転に合わせて回る座標です。地球、月、L1〜L5の間隔は実際の比率に沿い、天体の大きさと、同じL点に集まる拠点どうしの間隔は見やすく広げています。
+      </p>
+      <p>
+        「推定」は、位置または時期を資料で確認できず仮に置いたものです。戦後のサイド番号変更は時期を特定できなかったため、0081年1月に切り替えています。0079年より前の状態もおおまかな再現です。
+      </p>
+      <p>
+        資料：<a href="https://www.gundam-the-origin.net/en/world/orientation02.html" style="color: inherit"
+          >THE ORIGIN 公式サイトの世界観解説</a
+        >、<a href="https://ja.wikipedia.org/wiki/サイド_(ガンダムシリーズ)" style="color: inherit"
+          >Wikipedia「サイド」</a
+        >、ニコニコ大百科「<a href="https://dic.nicovideo.jp/a/サイド" style="color: inherit">サイド</a>」「<a
+          href="https://dic.nicovideo.jp/a/アクシズ"
+          style="color: inherit"
+          >アクシズ</a
+        >」。それ以外の年月は制作時の知識による補完で、作品や資料により異なる場合があります。
+      </p>
+      <p class="dim">
+        ファンによる非公式の地図で、作品の権利者とは関係ありません。作品の権利は各権利者に帰属します。
+      </p>
+    </aside>
+    <script type="module" src="/src/app/main.ts"></script>
+  </body>
+</html>
