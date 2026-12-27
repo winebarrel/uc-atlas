@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { E, F, O, T, alive, byId, cur, fac, pos } from '../src/app/data.ts';
+import { E, F, O, T, alive, byId, cur, fac, pos, when } from '../src/app/data.ts';
 
 test('全年月で、表示中の拠点の勢力と位置が決まる', () => {
   for (let t = T(58); t <= T(153, 12); t++) {
@@ -57,4 +57,17 @@ test('カイラスギリーは0153年4月にリガ・ミリティアの手に渡
   const o = byId('kailas')!;
   assert.equal(fac(o, T(153, 3)), 'zan');
   assert.equal(fac(o, T(153, 4)), 'league');
+});
+
+test('月が不明な年月は年だけを表示する', () => {
+  assert.equal(when(T(69)), '0069年');
+  assert.equal(when(T(149)), '0149年');
+  assert.equal(when(T(79, 1)), '0079.1');
+  assert.equal(when(T(78, 10)), '0078.10');
+});
+
+test('サイド3は0069年に公国になる', () => {
+  const o = byId('s3')!;
+  assert.match(cur(o, T(68, 12))[1], /共和国/);
+  assert.match(cur(o, T(69))[1], /公国/);
 });
