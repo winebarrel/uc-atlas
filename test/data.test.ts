@@ -45,3 +45,16 @@ test('ソロモンは0079年12月に連邦のコンペイトウになる', () =>
   assert.equal(fac(o, T(79, 12)), 'fed');
   assert.match(cur(o, T(79, 12))[1], /コンペイトウ/);
 });
+
+test('エンジェル・ハイロゥは0153年6月にサイド2から地球の近くへ移る', () => {
+  const o = byId('angel')!;
+  const far = (t: number) => Math.hypot(...pos(o, t));
+  assert.ok(far(T(153, 5)) > 80);
+  assert.ok(far(T(153, 6)) < 12);
+});
+
+test('カイラスギリーは0153年4月にリガ・ミリティアの手に渡る', () => {
+  const o = byId('kailas')!;
+  assert.equal(fac(o, T(153, 3)), 'zan');
+  assert.equal(fac(o, T(153, 4)), 'league');
+});
